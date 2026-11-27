@@ -8,67 +8,70 @@ require "mime/types/deprecations"
 
 # The definition of one MIME content-type.
 #
-# == Usage
-#  require "mime/types"
+# ## Usage
 #
-#  plaintext = MIME::Types["text/plain"] # => [ text/plain ]
-#  text = plaintext.first
-#  puts text.media_type            # => "text"
-#  puts text.sub_type              # => "plain"
+# ```ruby
+# require "mime/types"
 #
-#  puts text.extensions.join(" ")  # => "txt asc c cc h hh cpp hpp dat hlp"
-#  puts text.preferred_extension   # => "txt"
-#  puts text.friendly              # => "Text Document"
-#  puts text.i18n_key              # => "text.plain"
+# plaintext = MIME::Types["text/plain"] # => [ text/plain ]
+# text = plaintext.first
+# puts text.media_type            # => "text"
+# puts text.sub_type              # => "plain"
 #
-#  puts text.encoding              # => quoted-printable
-#  puts text.default_encoding      # => quoted-printable
-#  puts text.binary?               # => false
-#  puts text.ascii?                # => true
-#  puts text.obsolete?             # => false
-#  puts text.registered?           # => true
-#  puts text.provisional?          # => false
-#  puts text.complete?             # => true
+# puts text.extensions.join(" ")  # => "txt asc c cc h hh cpp hpp dat hlp"
+# puts text.preferred_extension   # => "txt"
+# puts text.friendly              # => "Text Document"
+# puts text.i18n_key              # => "text.plain"
 #
-#  puts text                       # => "text/plain"
+# puts text.encoding              # => quoted-printable
+# puts text.default_encoding      # => quoted-printable
+# puts text.binary?               # => false
+# puts text.ascii?                # => true
+# puts text.obsolete?             # => false
+# puts text.registered?           # => true
+# puts text.provisional?          # => false
+# puts text.complete?             # => true
 #
-#  puts text == "text/plain"       # => true
-#  puts "text/plain" == text       # => true
-#  puts text == "text/x-plain"     # => false
-#  puts "text/x-plain" == text     # => false
+# puts text                       # => "text/plain"
 #
-#  puts MIME::Type.simplified("x-appl/x-zip") # => "x-appl/x-zip"
-#  puts MIME::Type.i18n_key("x-appl/x-zip") # => "x-appl.x-zip"
+# puts text == "text/plain"       # => true
+# puts "text/plain" == text       # => true
+# puts text == "text/x-plain"     # => false
+# puts "text/x-plain" == text     # => false
 #
-#  puts text.like?("text/x-plain") # => true
-#  puts text.like?(MIME::Type.new("content-type" => "x-text/x-plain")) # => true
+# puts MIME::Type.simplified("x-appl/x-zip") # => "x-appl/x-zip"
+# puts MIME::Type.i18n_key("x-appl/x-zip") # => "x-appl.x-zip"
 #
-#  puts text.xrefs.inspect # => { "rfc" => [ "rfc2046", "rfc3676", "rfc5147" ] }
-#  puts text.xref_urls # => [ "http://www.iana.org/go/rfc2046",
-#                      #      "http://www.iana.org/go/rfc3676",
-#                      #      "http://www.iana.org/go/rfc5147" ]
+# puts text.like?("text/x-plain") # => true
+# puts text.like?(MIME::Type.new("content-type" => "x-text/x-plain")) # => true
 #
-#  xtext = MIME::Type.new("x-text/x-plain")
-#  puts xtext.media_type # => "text"
-#  puts xtext.raw_media_type # => "x-text"
-#  puts xtext.sub_type # => "plain"
-#  puts xtext.raw_sub_type # => "x-plain"
-#  puts xtext.complete? # => false
+# puts text.xrefs.inspect # => { "rfc" => [ "rfc2046", "rfc3676", "rfc5147" ] }
+# puts text.xref_urls # => [ "http://www.iana.org/go/rfc2046",
+#                     #      "http://www.iana.org/go/rfc3676",
+#                     #      "http://www.iana.org/go/rfc5147" ]
 #
-#  puts MIME::Types.any? { |type| type.content_type == "text/plain" } # => true
-#  puts MIME::Types.all?(&:registered?) # => false
+# xtext = MIME::Type.new("x-text/x-plain")
+# puts xtext.media_type # => "text"
+# puts xtext.raw_media_type # => "x-text"
+# puts xtext.sub_type # => "plain"
+# puts xtext.raw_sub_type # => "x-plain"
+# puts xtext.complete? # => false
 #
-#  # Various string representations of MIME types
-#  qcelp = MIME::Types["audio/QCELP"].first # => audio/QCELP
-#  puts qcelp.content_type         # => "audio/QCELP"
-#  puts qcelp.simplified           # => "audio/qcelp"
+# puts MIME::Types.any? { |type| type.content_type == "text/plain" } # => true
+# puts MIME::Types.all?(&:registered?) # => false
 #
-#  xwingz = MIME::Types["application/x-Wingz"].first # => application/x-Wingz
-#  puts xwingz.content_type        # => "application/x-Wingz"
-#  puts xwingz.simplified          # => "application/x-wingz"
+# # Various string representations of MIME types
+# qcelp = MIME::Types["audio/QCELP"].first # => audio/QCELP
+# puts qcelp.content_type         # => "audio/QCELP"
+# puts qcelp.simplified           # => "audio/qcelp"
+#
+# xwingz = MIME::Types["application/x-Wingz"].first # => application/x-Wingz
+# puts xwingz.content_type        # => "application/x-Wingz"
+# puts xwingz.simplified          # => "application/x-wingz"
+# ```
 class MIME::Type
-  # Reflects a MIME content-type specification that is not correctly
-  # formatted (it is not +type+/+subtype+).
+  # Reflects a MIME content-type specification that is not correctly formatted (it is not
+  # `type/subtype`).
   class InvalidContentType < ArgumentError
     # :stopdoc:
     def initialize(type_string)
@@ -114,22 +117,21 @@ class MIME::Type
   private_constant :MEDIA_TYPE_RE, :I18N_RE, :BINARY_ENCODINGS,
     :ASCII_ENCODINGS
 
-  # Builds a MIME::Type object from the +content_type+, a MIME Content Type
-  # value (e.g., "text/plain" or "application/x-eruby"). The constructed object
-  # is yielded to an optional block for additional configuration, such as
-  # associating extensions and encoding information.
+  # Builds a MIME::Type object from the `content_type`, a MIME Content Type value (e.g.,
+  # `"text/plain"` or `"application/x-eruby"`). The constructed object is yielded to an
+  # optional block for additional configuration, such as associating extensions and
+  # encoding information.
   #
-  # * When provided a Hash or a MIME::Type, the MIME::Type will be
-  #   constructed with #init_with.
+  # - When provided a Hash or a MIME::Type, the MIME::Type will be constructed with
+  #   #init_with.
   #
   # There are two deprecated initialization forms:
   #
-  # * When provided an Array, the MIME::Type will be constructed using
-  #   the first element as the content type and the remaining flattened
-  #   elements as extensions.
-  # * Otherwise, the content_type will be used as a string.
+  # - When provided an Array, the MIME::Type will be constructed using the first element
+  #   as the content type and the remaining flattened elements as extensions.
+  # - Otherwise, the `content_type` will be used as a string.
   #
-  # Yields the newly constructed +self+ object.
+  # Yields the newly constructed `self` object.
   def initialize(content_type) # :yields: self
     @friendly = {}
     @obsolete = @registered = @provisional = false
@@ -169,8 +171,8 @@ class MIME::Type
     update_sort_priority
   end
 
-  # Indicates that a MIME type is like another type. This differs from
-  # <tt>==</tt> because <tt>x-</tt> prefixes are removed for this comparison.
+  # Indicates that a MIME type is like another type. This differs from `==` because `x-`
+  # prefixes are removed for this comparison.
   def like?(other)
     other =
       if other.respond_to?(:simplified)
@@ -181,13 +183,13 @@ class MIME::Type
     MIME::Type.simplified(simplified, remove_x_prefix: true) == other
   end
 
-  # Compares the +other+ MIME::Type against the exact content type or the
-  # simplified type (the simplified type will be used if comparing against
-  # something that can be treated as a String with #to_s). In comparisons, this
-  # is done against the lowercase version of the MIME::Type.
+  # Compares the `other` MIME::Type against the exact content type or the simplified type
+  # (the simplified type will be used if comparing against something that can be treated
+  # as a String with #to_s). In comparisons, this is done against the lowercase version of
+  # the MIME::Type.
   #
-  # Note that this implementation of #<=> is deprecated and will be changed
-  # in the next major version to be the same as #priority_compare.
+  # Note that this implementation of #<=> is deprecated and will be changed in the next
+  # major version to be the same as #priority_compare.
   #
   # Note that MIME::Types no longer compare against nil.
   def <=>(other)
@@ -195,8 +197,8 @@ class MIME::Type
     simplified <=> other
   end
 
-  # Compares the +other+ MIME::Type using a pre-computed sort priority value,
-  # then the simplified representation for an alphabetical sort.
+  # Compares the `other` MIME::Type using a pre-computed sort priority value, then the
+  # simplified representation for an alphabetical sort.
   #
   # For the next major version of MIME::Types, this method will become #<=> and
   # #priority_compare will be removed.
@@ -235,91 +237,108 @@ class MIME::Type
     end
   end
 
-  # Returns +true+ if the +other+ object is a MIME::Type and the content types
-  # match.
+  # Returns `true` if the `other` object is a MIME::Type and the content types match.
   def eql?(other)
     other.is_a?(MIME::Type) && (self == other)
   end
 
   # Returns a hash based on the #simplified value.
   #
-  # This maintains the invariant that two #eql? instances must have the same
-  # #hash (although having the same #hash does *not* imply that the objects are
-  # #eql?).
+  # This maintains the invariant that two #eql? instances must have the same #hash
+  # (although having the same #hash does _not_ imply that the objects are #eql?).
   #
-  # To see why, suppose a MIME::Type instance +a+ is compared to another object
-  # +b+, and that <code>a.eql?(b)</code> is true. By the definition of #eql?,
-  # we know the following:
+  # To see why, suppose a MIME::Type instance `a` is compared to another object `b`, and
+  # that `a.eql?(b)` is true. By the definition of #eql?, we know the following:
   #
-  # 1. +b+ is a MIME::Type instance itself.
-  # 2. <code>a == b</code> is true.
+  # 1. `b` is a MIME::Type instance itself.
+  # 2. `a == b` is true.
   #
-  # Due to the first point, we know that +b+ should respond to the #simplified
-  # method. Thus, per the definition of #<=>, we know that +a.simplified+ must
-  # be equal to +b.simplified+, as compared by the <=> method corresponding to
-  # +a.simplified+.
+  # Due to the first point, we know that `b` should respond to the #simplified method.
+  # Thus, per the definition of #<=>, we know that `a.simplified` must be equal to
+  # `b.simplified`, as compared by the <=> method corresponding to `a.simplified`.
   #
-  # Presumably, if <code>a.simplified <=> b.simplified</code> is +0+, then
-  # +a.simplified+ has the same hash as +b.simplified+. So we assume it is
-  # suitable for #hash to delegate to #simplified in service of the #eql?
-  # invariant.
+  # Presumably, if <code>a.simplified <=> b.simplified</code> is `0`, then `a.simplified`
+  # has the same hash as `b.simplified`. So we assume it is suitable for #hash to delegate
+  # to #simplified in service of the #eql? invariant.
   def hash
     simplified.hash
   end
 
-  # The computed sort priority value. This is _not_ intended to be used by most
-  # callers.
+  # The computed sort priority value. This is _not_ intended to be used by most callers.
   def __sort_priority # :nodoc:
     update_sort_priority if !instance_variable_defined?(:@__sort_priority) || @__sort_priority.nil?
     @__sort_priority
   end
 
+  ##
   # Returns the whole MIME content-type string.
   #
-  # The content type is a presentation value from the MIME type registry and
-  # should not be used for comparison. The case of the content type is
-  # preserved, and extension markers (<tt>x-</tt>) are kept.
+  # The content type is a presentation value from the MIME type registry and should not be
+  # used for comparison. The case of the content type is preserved, and extension markers
+  # (`x-`) are kept.
   #
-  #   text/plain        => text/plain
-  #   x-chemical/x-pdb  => x-chemical/x-pdb
-  #   audio/QCELP       => audio/QCELP
+  # ```text
+  # text/plain        => text/plain
+  # x-chemical/x-pdb  => x-chemical/x-pdb
+  # audio/QCELP       => audio/QCELP
+  # ```
   attr_reader :content_type
-  # A simplified form of the MIME content-type string, suitable for
-  # case-insensitive comparison, with the content_type converted to lowercase.
+
+  ##
+  # A simplified form of the MIME content-type string, suitable for case-insensitive
+  # comparison, with the `content_type` converted to lowercase.
   #
-  #   text/plain        => text/plain
-  #   x-chemical/x-pdb  => x-chemical/x-pdb
-  #   audio/QCELP       => audio/qcelp
+  # ```text
+  # text/plain        => text/plain
+  # x-chemical/x-pdb  => x-chemical/x-pdb
+  # audio/QCELP       => audio/qcelp
+  # ```
   attr_reader :simplified
+
+  ##
   # Returns the media type of the simplified MIME::Type.
   #
-  #   text/plain        => text
-  #   x-chemical/x-pdb  => x-chemical
-  #   audio/QCELP       => audio
+  # ```text
+  # text/plain        => text
+  # x-chemical/x-pdb  => x-chemical
+  # audio/QCELP       => audio
+  # ```
   attr_reader :media_type
+
+  ##
   # Returns the media type of the unmodified MIME::Type.
   #
-  #   text/plain        => text
-  #   x-chemical/x-pdb  => x-chemical
-  #   audio/QCELP       => audio
+  # ```text
+  # text/plain        => text
+  # x-chemical/x-pdb  => x-chemical
+  # audio/QCELP       => audio
+  # ```
   attr_reader :raw_media_type
+
+  ##
   # Returns the sub-type of the simplified MIME::Type.
   #
-  #   text/plain        => plain
-  #   x-chemical/x-pdb  => pdb
-  #   audio/QCELP       => QCELP
+  # ```text
+  # text/plain        => plain
+  # x-chemical/x-pdb  => pdb
+  # audio/QCELP       => QCELP
+  # ```
   attr_reader :sub_type
+
+  ##
   # Returns the media type of the unmodified MIME::Type.
   #
-  #   text/plain        => plain
-  #   x-chemical/x-pdb  => x-pdb
-  #   audio/QCELP       => qcelp
+  # ```text
+  # text/plain        => plain
+  # x-chemical/x-pdb  => x-pdb
+  # audio/QCELP       => qcelp
+  # ```
   attr_reader :raw_sub_type
 
   ##
-  # The list of extensions which are known to be used for this MIME::Type.
-  # Non-array values will be coerced into an array with #to_a. Array values
-  # will be flattened, +nil+ values removed, and made unique.
+  # The list of extensions which are known to be used for this MIME::Type. Non-array
+  # values will be coerced into an array with #to_a. Array values will be flattened, `nil`
+  # values removed, and the extension list is unique.
   #
   # :attr_accessor: extensions
   def extensions
@@ -333,18 +352,18 @@ class MIME::Type
     MIME::Types.send(:reindex_extensions, self)
   end
 
-  # Merge the +extensions+ provided into this MIME::Type. The extensions added
-  # will be merged uniquely.
+  # Merge the `extensions` provided into this MIME::Type. The extensions added will be
+  # merged uniquely.
   def add_extensions(*extensions)
     self.extensions += extensions
   end
 
   ##
-  # The preferred extension for this MIME type. If one is not set and there are
-  # exceptions defined, the first extension will be used.
+  # The preferred extension for this MIME type. If one is not set and there are exceptions
+  # defined, the first extension will be used.
   #
-  # When setting #preferred_extensions, if #extensions does not contain this
-  # extension, this will be added to #extensions.
+  # When setting #preferred_extensions, if #extensions does not contain this extension,
+  # this will be added to #extensions.
   #
   # :attr_accessor: preferred_extension
 
@@ -360,16 +379,14 @@ class MIME::Type
   end
 
   ##
-  # The encoding (+7bit+, +8bit+, <tt>quoted-printable</tt>, or +base64+)
-  # required to transport the data of this content type safely across a
-  # network, which roughly corresponds to Content-Transfer-Encoding. A value of
-  # +nil+ or <tt>:default</tt> will reset the #encoding to the
-  # #default_encoding for the MIME::Type. Raises ArgumentError if the encoding
+  # The encoding (`7bit`, `8bit`, `quoted-printable`, or `base64`) required to transport
+  # the data of this content type safely across a network, which roughly corresponds to
+  # Content-Transfer-Encoding. A value of `nil` or `:default` will reset the #encoding to
+  # the #default_encoding for the MIME::Type. Raises ArgumentError if the encoding
   # provided is invalid.
   #
   # If the encoding is not provided on construction, this will be either
-  # "quoted-printable" (for text/* media types) and "base64" for eveything
-  # else.
+  # `"quoted-printable"` (for `text/*` media types) and `"base64"` for everything else.
   #
   # :attr_accessor: encoding
 
@@ -387,15 +404,16 @@ class MIME::Type
     end
   end
 
+  ##
   # Returns the default encoding for the MIME::Type based on the media type.
   def default_encoding
     (@media_type == "text") ? "quoted-printable" : "base64"
   end
 
   ##
-  # Returns the media type or types that should be used instead of this media
-  # type, if it is obsolete. If there is no replacement media type, or it is
-  # not obsolete, +nil+ will be returned.
+  # Returns the media type or types that should be used instead of this media type, if it
+  # is obsolete. If there is no replacement media type, or it is not obsolete, `nil` will
+  # be returned.
   #
   # :attr_accessor: use_instead
 
@@ -407,7 +425,7 @@ class MIME::Type
   ##
   attr_writer :use_instead
 
-  # Returns +true+ if the media type is obsolete.
+  # Returns `true` if the media type is obsolete.
   #
   # :attr_accessor: obsolete
   attr_reader :obsolete
@@ -443,8 +461,8 @@ class MIME::Type
     end
   end
 
-  # A key suitable for use as a lookup key for translations, such as with
-  # the I18n library.
+  # A key suitable for use as a lookup key for translations, such as with the I18n
+  # library.
   #
   # call-seq:
   #    text_plain.i18n_key # => "text.plain"
@@ -503,26 +521,24 @@ class MIME::Type
     registered? && @provisional
   end
 
-  # MIME types can be specified to be sent across a network in particular
-  # formats. This method returns +true+ when the MIME::Type encoding is set
-  # to <tt>base64</tt>.
+  # MIME types can be specified to be sent across a network in particular formats. This
+  # method returns `true` when the MIME::Type encoding is set to `base64`.
   def binary?
     BINARY_ENCODINGS.include?(encoding)
   end
 
-  # MIME types can be specified to be sent across a network in particular
-  # formats. This method returns +false+ when the MIME::Type encoding is
-  # set to <tt>base64</tt>.
+  # MIME types can be specified to be sent across a network in particular formats. This
+  # method returns `false` when the MIME::Type encoding is set to `base64`.
   def ascii?
     ASCII_ENCODINGS.include?(encoding)
   end
 
-  # Indicateswhether the MIME type is declared as a signature type.
+  # Indicates whether the MIME type is declared as a signature type.
   attr_accessor :signature
   alias_method :signature?, :signature
 
-  # Returns +true+ if the MIME::Type specifies an extension list,
-  # indicating that it is a complete MIME::Type.
+  # Returns +true+ if the MIME::Type specifies an extension list, indicating that it is
+  # a complete MIME::Type.
   def complete?
     !@extensions.empty?
   end
@@ -532,10 +548,12 @@ class MIME::Type
     content_type
   end
 
-  # Returns the MIME::Type as a string for implicit conversions. This allows
-  # MIME::Type objects to appear on either side of a comparison.
+  # Returns the MIME::Type as a string for implicit conversions. This allows MIME::Type
+  # objects to appear on either side of a comparison.
   #
-  #   "text/plain" == MIME::Type.new("content-type" => "text/plain")
+  # ```ruby
+  # "text/plain" == MIME::Type.new("content-type" => "text/plain")
+  # ```
   def to_str
     content_type
   end
@@ -546,15 +564,14 @@ class MIME::Type
     to_h.to_json(*args)
   end
 
-  # Converts the MIME::Type to a hash. The output of this method can also be
-  # used to initialize a MIME::Type.
+  # Converts the MIME::Type to a hash. The output of this method can also be used to
+  # initialize a MIME::Type.
   def to_h
     encode_with({})
   end
 
-  # Populates the +coder+ with attributes about this record for
-  # serialization. The structure of +coder+ should match the structure used
-  # with #init_with.
+  # Populates the `coder` with attributes about this record for serialization. The
+  # structure of `coder` should match the structure used with #init_with.
   #
   # This method should be considered a private implementation detail.
   def encode_with(coder)
@@ -583,8 +600,8 @@ class MIME::Type
     coder
   end
 
-  # Initialize an empty object from +coder+, which must contain the
-  # attributes necessary for initializing an empty object.
+  # Initialize an empty object from `coder`, which must contain the attributes necessary
+  # for initializing an empty object.
   #
   # This method should be considered a private implementation detail.
   def init_with(coder)
@@ -607,33 +624,32 @@ class MIME::Type
   end
 
   def inspect # :nodoc:
-    # We are intentionally lying here because MIME::Type::Columnar is an
-    # implementation detail.
+    # We are intentionally lying here because MIME::Type::Columnar is an implementation
+    # detail.
     "#<MIME::Type: #{self}>"
   end
 
   class << self
-    # MIME media types are case-insensitive, but are typically presented in a
-    # case-preserving format in the type registry. This method converts
-    # +content_type+ to lowercase.
+    # MIME media types are case-insensitive, but are typically presented in
+    # a case-preserving format in the type registry. This method converts `content_type`
+    # to lowercase.
     #
-    # In previous versions of mime-types, this would also remove any extension
-    # prefix (<tt>x-</tt>). This is no longer default behaviour, but may be
-    # provided by providing a truth value to +remove_x_prefix+.
+    # In previous versions of mime-types, this would also remove any extension prefix
+    # (`x-`). This is no longer default behaviour, but may be provided by providing
+    # a truth value to `remove_x_prefix`.
     def simplified(content_type, remove_x_prefix: false)
       simplify_matchdata(match(content_type), remove_x_prefix)
     end
 
-    # Converts a provided +content_type+ into a translation key suitable for
-    # use with the I18n library.
+    # Converts a provided `content_type` into a translation key suitable for use with the
+    # I18n library.
     def i18n_key(content_type)
       simplify_matchdata(match(content_type), joiner: ".") { |e|
         e.gsub!(I18N_RE, "-")
       }
     end
 
-    # Return a +MatchData+ object of the +content_type+ against pattern of
-    # media types.
+    # Return a `MatchData` object of the +content_type+ against pattern of media types.
     def match(content_type)
       case content_type
       when MatchData
@@ -663,8 +679,8 @@ class MIME::Type
     @__sort_priority = nil
   end
 
-  # Update the __sort_priority value. Lower numbers sort better, so the
-  # bitmapping may seem a little odd. The _best_ sort priority is 0.
+  # Update the `__sort_priority` value. Lower numbers sort better, so the bit mapping may
+  # seem a little odd. The _best_ sort priority is 0.
   #
   # | bit | meaning         | details   |
   # | --- | --------------- | --------- |
@@ -677,8 +693,8 @@ class MIME::Type
   # | 1   | # of extensions | see below |
   # | 0   | # of extensions | see below |
   #
-  # The # of extensions is marked as the number of extensions subtracted from
-  # 16, to a minimum of 0.
+  # The number of extensions is marked as the number of extensions subtracted from 16, to
+  # a minimum of 0.
   def update_sort_priority
     extension_count = @extensions.length
     obsolete = (instance_variable_defined?(:@obsolete) && @obsolete) ? 1 << 7 : 0
@@ -711,8 +727,8 @@ class MIME::Type
       -string
     end
   else
-    # MRI 2.2 and older do not have a method for string interning,
-    # so we simply freeze them for keeping a similar interface
+    # MRI 2.2 and older do not have a method for string interning, so we simply freeze
+    # them for keeping a similar interface
     def intern_string(string)
       string.freeze
     end

@@ -10,6 +10,7 @@ exclude: !ruby/regexp '/
   | ^\.autotest$
   | ^\.bundle\/
   | ^\.byebug_history$
+  | ^\.config\/
   | ^\.coveralls\.ya?ml$
   | ^\.DS_Store$
   | ^\.fasterer\.ya?ml$
@@ -23,11 +24,13 @@ exclude: !ruby/regexp '/
   | ^\.idea\/
   | ^\.pullreview\.ya?ml$
   | ^\.rubocop.*\.ya?ml$
+  | ^\.rumdl.toml$
   | ^\.standard.*\.ya?ml$
   | ^\.svn\/
   | ^\.travis\.ya?ml$
   | ^\.typos\.toml$
   | ^\.unused\.ya?ml$
+  | ^\.vale.ini$
   | ^[.]?mise\.toml$
   | ^benchmarks\/
   | ^coverage\/

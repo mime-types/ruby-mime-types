@@ -1,10 +1,9 @@
 *.gem
+.kiro/
 .bundle/
 .byebug_history
 .rake_tasks~
 .source_index
-Gemfile.lock
-mise.toml
 /benchmarks/
 /coverage/
 /doc/
@@ -14,3 +13,7 @@ mise.toml
 /test/cache.tst
 /tmp/
 /vendor/
+/website/index.html
+Gemfile.lock
+/.ruby-lsp/
+/.config/styles/config/grammars/

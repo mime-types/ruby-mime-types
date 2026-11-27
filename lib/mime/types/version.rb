@@ -4,7 +4,7 @@
 module MIME
   class Types
     # The released version of the mime-types library.
-    VERSION = "3.7.0"
+    VERSION = "3.7.1"
   end
 
   class Type

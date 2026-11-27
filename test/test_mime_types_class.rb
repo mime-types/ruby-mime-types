@@ -90,6 +90,15 @@ describe MIME::Types, "registry" do
       assert_equal %w[image/jpeg], MIME::Types.of(["foo.jpeg", "bar.jpeg"])
     end
 
+    it "finds from filenames with compound extensions" do
+      assert_equal %w[text/plain application/vnd.java.hprof.text],
+        MIME::Types.type_for("foo.hprof.txt")
+      assert_equal %w[application/gzip application/warc+gz application/x-gzip],
+        MIME::Types.type_for("foo.warc.gz")
+      assert_equal %w[text/plain text/x-asciidoc], MIME::Types.type_for("foo.ad.txt")
+      assert_equal %w[text/plain text/x-asciidoc], MIME::Types.type_for("foo.adoc.txt")
+    end
+
     it "finds multiple extensions ordered by the filename list" do
       result = MIME::Types.type_for(%w[foo.txt foo.jpeg])
 

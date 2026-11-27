@@ -221,11 +221,17 @@ jobs:
           disable-sudo: true
           egress-policy: block
           allowed-endpoints: >
+            cache.ruby-lang.org:443
+            crl.microsoft.com:443
+            crl.sectigo.com:443
             github.com:443
             index.rubygems.org:443
-            objects.githubusercontent.com:443
+            mobile.events.data.microsoft.com:443
+            ocsp.sectigo.com:443
+            ocsp.sectigo.com:80
             release-assets.githubusercontent.com:443
             rubygems.org:443
+            telemetry.visualstudio.microsoft.com:443
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

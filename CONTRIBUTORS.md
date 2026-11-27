@@ -19,6 +19,7 @@ Thanks to everyone else who has contributed to mime-types over the years:
 - Dillon Welch
 - Edward Betts
 - Eric Marden
+- Gabriel Nagy
 - Garret Alfert
 - Godfrey Chan
 - Greg Brockman

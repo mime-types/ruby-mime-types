@@ -19,11 +19,12 @@ class Deps
       end
     end
 
-    weighted_deps
+    report = weighted_deps
       .sort { |(_k1, v1), (_k2, v2)| v2 <=> v1 }
       .first(args.number || 50)
-      .each_with_index do |(k, v), i|
-        puts "#{i}) #{k}: #{v}"
+
+    report.each_with_index do |(k, v), i|
+      puts "#{i}) #{k}: #{v}"
     end
   end
 
