@@ -1,0 +1,9 @@
+comment = true
+
+bots.policy = "well-known"
+bots.exclude-categories = ["ai"]
+bots.allow = ["halostatue-factotum[bot]"]
+
+ai.signed-off-by = "reject"
+ai.co-authored-by = "reject"
+ai.trace-detection = "reject"

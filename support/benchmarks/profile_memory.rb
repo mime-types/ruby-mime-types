@@ -36,7 +36,6 @@ module Benchmarks
     def collect
       report_params = {
         top: @top_x,
-        # allow_files: @mime_types_only ? %r{mime-types/lib/mime/} : nil,
         ignore_files: %r{lib/logger\.rb|lib/logger}
       }.delete_if { |_k, v| v.nil? }
 

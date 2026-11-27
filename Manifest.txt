@@ -1,3 +1,4 @@
+AI_POLICY.md
 CHANGELOG.md
 CODE_OF_CONDUCT.md
 CONTRIBUTING.md
@@ -21,6 +22,7 @@ lib/mime/types/loader.rb
 lib/mime/types/logger.rb
 lib/mime/types/registry.rb
 lib/mime/types/version.rb
+licences/MIT.txt
 licences/dco.txt
 test/bad-fixtures/malformed
 test/fixture/json.json

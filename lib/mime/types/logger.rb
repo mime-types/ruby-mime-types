@@ -7,8 +7,8 @@ module MIME
   ##
   class Types
     class << self
-      # Configure the MIME::Types logger. This defaults to an instance of a
-      # logger that passes messages (unformatted) through to Kernel#warn.
+      # Configure the MIME::Types logger. This defaults to an instance of a logger that
+      # passes messages (unformatted) through to Kernel#warn.
       # :attr_accessor: logger
       attr_reader :logger
 
