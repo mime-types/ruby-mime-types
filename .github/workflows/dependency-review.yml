@@ -23,7 +23,7 @@ jobs:
       contents: write # Required to submit dependencies
       pull-requests: write # Required to write comments on the PR
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - name: Harden the runner
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
